@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZONWADE Ogoha Ervice — Développeuse Web et Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0A0E17;
+      --bg-card: #11192A;
+      --bg-card-hover: #162136;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: rgba(37, 99, 235, 0.16);
+      --orange: #F97316;
+      --orange-soft: rgba(249, 115, 22, 0.16);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    header {
+      background: rgba(10, 14, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--blue), var(--orange));
+      color: #F8FAFC;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #E2E8F0 0%, #93C5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-hook {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 1.02rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.65rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #F1F5F9;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .hero-photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1rem;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .hero-photo-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 22px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--blue), var(--orange), var(--red));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 14px;
+      display: block;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-kicker {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      color: var(--text-main);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+    }
+
+    .project-badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: #60A5FA;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .project-badge.red {
+      background: var(--red-soft);
+      color: #F87171;
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-tag {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--orange);
+      color: #0A0E17;
+      border-color: var(--orange);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+
+    .skill-card h4 {
+      font-size: 1.15rem;
+      color: var(--orange);
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .timeline-card.accent-orange {
+      border-left-color: var(--orange);
+    }
+
+    .timeline-card.accent-red {
+      border-left-color: var(--red);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .timeline-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.75rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.15rem;
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .contact-item span {
+      word-break: break-all;
+    }
+
+    .action-chip {
+      background: var(--blue);
+      color: #F1F5F9;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .action-chip.orange {
+      background: var(--orange);
+      color: #0A0E17;
+    }
+
+    .contact-form {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      border-radius: 16px;
+    }
+
+    .contact-form h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+      color: var(--orange);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero, .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      nav ul.open {
+        display: flex;
+      }
+      .hero-photo-card img {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-badge">AE</span>
+        <span>Ervice Azonwade</span>
+      </a>
+      <button class="menu-toggle" id="menuBtn">Menu</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="pill-tag">Développeuse Web et Mobile Full-Stack</div>
+        <h1>AZONWADE Ogoha Ervice</h1>
+        <div class="hero-hook">Je transforme des idées ambitieuses en plateformes web et applications mobiles rapides, utiles et centrées sur l'humain.</div>
+        <p>
+          Formée en Développement Web et Mobile à l'École des Métiers du Numérique (EMN) dans le cadre du programme D-CLIC de l'OIF, et étudiante en Licence 3 de Linguistique à l'Université d'Abomey-Calavi, j'allie maîtrise technique et sens aigu de la communication.
+        </p>
+        <div class="btn-group">
+          <a href="https://wa.me/2290153969023?text=Bonjour%20Ervice%2C%20je%20viens%20de%20consulter%20votre%20portfolio%20et%20je%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" class="btn btn-primary">Discuter sur WhatsApp</a>
+          <a href="#projets" class="btn btn-secondary">Découvrir mes réalisations</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <!-- Placez votre photo dans le même dossier que ce fichier et nommez-la photo.jpg -->
+        <img src="photo.jpg" alt="AZONWADE Ogoha Ervice" />
+      </div>
+    </div>
+
+    <section id="projets">
+      <div class="section-kicker">Réalisations concrètes</div>
+      <h2 class="section-title">Projets développés</h2>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div>
+            <span class="project-badge">Site Web en Ligne</span>
+            <h3>Instant Unique — Plateforme Événementielle</h3>
+            <p>
+              Conception et mise en ligne d'une plateforme web complète de mise en scène et de livraison de surprises au Bénin : présentation des formules, galerie interactive, parcours client et prise de commande directe.
+            </p>
+            <div class="tech-list">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Design Responsive</span>
+            </div>
+          </div>
+          <a href="https://instantuniqueemotion.free.je/?i=1" target="_blank" class="btn btn-primary">Visiter le site en ligne</a>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <span class="project-badge red">Application Mobile</span>
+            <h3>CYCELLE — Menstrues Impact</h3>
+            <p>
+              Application mobile de santé menstruelle destinée aux femmes d'Afrique de l'Ouest, intégrant un suivi de cycle intelligent, un espace éducatif et une interface multilingue adaptée aux langues locales (Fon, Yoruba, Goun).
+            </p>
+            <div class="tech-list">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Figma UI/UX</span>
+              <span class="tech-tag">Multilingue</span>
+              <span class="tech-tag">Prototype</span>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-secondary">Demander une présentation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="section-kicker">Savoir-faire technique</div>
+      <h2 class="section-title">Compétences et technologies</h2>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Toutes les compétences</button>
+        <button class="filter-btn" data-filter="web">Développement Web</button>
+        <button class="filter-btn" data-filter="mobile">Mobile et Design</button>
+        <button class="filter-btn" data-filter="outils">Bases de données et Outils</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card" data-category="web">
+          <h4>Front-End Web</h4>
+          <p>HTML5, CSS3, JavaScript moderne et React JS pour créer des interfaces rapides, fluides et compatibles sur tous les écrans.</p>
+        </div>
+        <div class="skill-card" data-category="web">
+          <h4>Back-End et Architecture</h4>
+          <p>PHP et framework Laravel pour développer des applications web dynamiques, sécurisées et structurées.</p>
+        </div>
+        <div class="skill-card" data-category="mobile">
+          <h4>Développement Mobile</h4>
+          <p>Création d'applications mobiles multiplateformes avec Flutter et maquettage d'interfaces ergonomiques sous Figma.</p>
+        </div>
+        <div class="skill-card" data-category="outils">
+          <h4>Bases de données et Environnement</h4>
+          <p>Conception et gestion de bases de données relationnelles, gestion de versions avec Git et GitHub, VS Code et Android Studio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <div class="section-kicker">Formation et Leadership</div>
+      <h2 class="section-title">Parcours et distinctions</h2>
+
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <div class="timeline-date">Certifiée en 2026</div>
+          <h3>Développement Web et Mobile</h3>
+          <p>Formation professionnelle validée à l'École des Métiers du Numérique (EMN) dans le cadre du programme D-CLIC de l'OIF.</p>
+        </div>
+        <div class="timeline-card accent-orange">
+          <div class="timeline-date">En cours — Abomey-Calavi</div>
+          <h3>Licence 3 en Linguistique</h3>
+          <p>Université d'Abomey-Calavi (UAC). Double compétence précieuse entre communication humaine, langues (Français, Fon, Idaasha, Anglais) et numérique.</p>
+        </div>
+        <div class="timeline-card accent-red">
+          <div class="timeline-date">Distinction — BeniBiz / TechnoServe</div>
+          <h3>Premier Prix de Pitch Entrepreneurial</h3>
+          <p>Lauréate du Premier Prix devant jury à Dassa-Zoumè à l'issue du programme intensif BeniBiz (TechnoServe Bénin et Amour et Vie).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div class="contact-info">
+          <h2>Travaillons ensemble</h2>
+          <p>Disponible immédiatement pour un stage professionnel, une opportunité de développeuse web et mobile junior ou la réalisation de vos projets numériques.</p>
+
+          <div class="contact-item">
+            <span>WhatsApp : +229 01 53 96 90 23</span>
+            <button type="button" class="action-chip" onclick="copierTexte('+229 01 53 96 90 23', this)">Copier</button>
+          </div>
+          <div class="contact-item">
+            <span>erviceogohaazonwade@gmail.com</span>
+            <button type="button" class="action-chip" onclick="copierTexte('erviceogohaazonwade@gmail.com', this)">Copier</button>
+          </div>
+          <div class="contact-item">
+            <span>Profil LinkedIn officiel</span>
+            <a href="https://www.linkedin.com/in/ervice-azonwade-a49554388?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="action-chip orange">Consulter</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Envoyer un message sur WhatsApp</h3>
+          <div class="form-group">
+            <label for="nom">Votre nom ou structure</label>
+            <input type="text" id="nom" placeholder="Ex. Agence Digitale / Entreprise" required />
+          </div>
+          <div class="form-group">
+            <label for="sujet">Sujet de votre message</label>
+            <select id="sujet">
+              <option value="Opportunité de stage Développeuse">Opportunité de stage Développeuse</option>
+              <option value="Création de site web ou application">Création de site web ou application</option>
+              <option value="Collaboration sur un projet numérique">Collaboration sur un projet numérique</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="msg">Votre message</label>
+            <textarea id="msg" rows="3" placeholder="Présentez brièvement votre projet ou offre..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    2026 AZONWADE Ogoha Ervice — Développeuse Web et Mobile à Abomey-Calavi, Bénin.
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        skillCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function copierTexte(texte, bouton) {
+      navigator.clipboard.writeText(texte);
+      const original = bouton.textContent;
+      bouton.textContent = 'Copié';
+      setTimeout(() => {
+        bouton.textContent = original;
+      }, 2000);
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nom = document.getElementById('nom').value.trim();
+      const sujet = document.getElementById('sujet').value;
+      const msg = document.getElementById('msg').value.trim();
+
+      const contenu = `Bonjour Ervice,\n\nJe suis ${nom}.\nSujet : ${sujet}\n\n${msg}`;
+      const lien = `https://wa.me/2290153969023?text=${encodeURIComponent(contenu)}`;
+      window.open(lien, '_blank');
+    });
+  </script>
+</body>
+</html>
